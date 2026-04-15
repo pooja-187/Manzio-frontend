@@ -251,37 +251,95 @@ body {
 }
 
 /* Stats Section */
+.stats {
+    padding: 120px 0;
+    overflow: hidden;
+}
+
+.stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+}
+
+@media (max-width: 768px) {
+    .stats-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
+
+.stats-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.stats-subtitle {
+    max-width: 350px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
+    gap: 1.5rem;
+    perspective: 1000px;
 }
 
 .stat-card {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    padding: 2.5rem;
-    border-radius: 20px;
-    text-align: center;
-    transition: var(--transition-smooth);
+    background: linear-gradient(180deg, rgba(20, 10, 30, 0.9) 0%, #050505 100%);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    text-align: left;
+    transition: box-shadow 0.3s ease;
 }
 
 .stat-card:hover {
-    background: rgba(255,255,255,0.05);
-    border-color: var(--primary-color);
-    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(139, 92, 246, 0.1);
 }
 
 .stat-number {
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: 0.5rem;
+    color: #a855f7;
+    margin-bottom: 2rem;
+    transform: translateZ(30px);
 }
 
-.stat-label {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
+.stat-heading {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    transform: translateZ(20px);
+}
+
+.stat-desc {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    transform: translateZ(10px);
+}
+
+.stat-bg-number {
+    position: absolute;
+    top: -5%;
+    right: -10%;
+    font-size: 8rem;
+    font-weight: 800;
+    color: rgba(168, 85, 247, 0.05);
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+    transform: translateZ(-20px);
 }
 
 /* Services Section */

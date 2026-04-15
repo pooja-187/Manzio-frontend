@@ -188,6 +188,73 @@ portfolioCards.forEach(card => {
     });
 });
 
+// --- "Our Results" Rolling Counters and Parallax ---
+const statsSection = document.querySelector('.stats');
+if (statsSection) {
+    // 1. Entrance Sequence (Stagger from bottom)
+    gsap.fromTo('.stat-stagger', 
+        { y: 100, opacity: 0 },
+        {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: statsSection,
+                start: "top 75%",
+            }
+        }
+    );
+
+    // 2. Animated Counter Logic
+    const counters = document.querySelectorAll('.stat-number');
+    counters.forEach(counter => {
+        let target = parseFloat(counter.getAttribute('data-target'));
+        let suffix = counter.getAttribute('data-suffix');
+        let counterObj = { val: 0 };
+        
+        gsap.to(counterObj, {
+            val: target,
+            duration: 2.5,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: statsSection,
+                start: "top 75%",
+            },
+            onUpdate: () => {
+                counter.innerText = Math.round(counterObj.val) + suffix;
+            }
+        });
+    });
+
+    // 3. Background Number Scroll Parallax
+    const bgNumbers = document.querySelectorAll('.stat-bg-number');
+    bgNumbers.forEach(bg => {
+        gsap.to(bg, {
+            y: 60,
+            ease: "none",
+            scrollTrigger: {
+                trigger: statsSection,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+    });
+
+    // Initialize 3D Vanilla Tilt with specific constraints
+    if (typeof VanillaTilt !== 'undefined') {
+        VanillaTilt.init(document.querySelectorAll(".stat-card"), {
+            max: 10,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.05,
+        });
+    }
+}
+// --- End Our Results Anim ---
+
 // Form Submission (Demo)
 const contactForm = document.querySelector('.contact-form');
 if (contactForm) {
