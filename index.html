@@ -25,11 +25,41 @@
         <header class="header">
             <div class="container navbar">
                 <a href="#" class="logo">
-                    <span class="logo-text">MANZIO</span>
-                    <span class="logo-dot">.</span>
+                    <svg width="160" height="45" viewBox="0 0 250 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- M with Gradient -->
+                        <path d="M5 40L20 5L35 32L50 5L65 40H54L45 18L35 34L25 18L16 40H5Z" fill="url(#m_grad)"/>
+                        
+                        <!-- A (Lambda) -->
+                        <path d="M72 40L87 5L102 40H92L87 28L82 40H72Z" fill="white"/>
+                        
+                        <!-- N -->
+                        <path d="M108 40V5H116L130 30V5H138V40H130L116 15V40H108Z" fill="white"/>
+                        
+                        <!-- Z -->
+                        <path d="M144 5H168V12L154 33H168V40H144V33L158 12H144V5Z" fill="white"/>
+                        
+                        <!-- I -->
+                        <path d="M174 5H182V40H174V5Z" fill="white"/>
+                        
+                        <!-- O -->
+                        <path d="M210 5C198.954 5 190 13.9543 190 25C190 36.0457 198.954 45 210 45C221.046 45 230 36.0457 230 25C230 13.9543 221.046 5 210 5ZM210 12C217.18 12 223 17.8203 223 25C223 32.1797 217.18 38 210 38C202.82 38 197 32.1797 197 25C197 17.8203 202.82 12 210 12Z" fill="white"/>
+                        
+                        <!-- O Accent Triangle -->
+                        <path d="M225 12L235 2L237 12Z" fill="#A855F7"/>
+
+                        <defs>
+                            <linearGradient id="m_grad" x1="5" y1="5" x2="65" y2="40" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#A855F7"/>
+                                <stop offset="1" stop-color="#7C3AED"/>
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Subtext -->
+                        <text x="110" y="62" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="'Outfit', sans-serif" font-size="11" font-weight="600" letter-spacing="6">CREATIVE STUDIO</text>
+                    </svg>
                 </a>
                 
-                <nav class="nav-links">
+                <nav class="nav-links pill-nav">
                     <a href="#home" class="nav-link active">Home</a>
                     <a href="#about" class="nav-link">About</a>
                     <a href="#services" class="nav-link">Services</a>
@@ -38,7 +68,9 @@
                 </nav>
                 
                 <div class="header-actions">
-                    <a href="#contact" class="btn btn-primary">Contact Us</a>
+                    <div class="glow-ring-wrapper">
+                        <a href="#contact" class="btn btn-glossy">Contact Us</a>
+                    </div>
                 </div>
             </div>
         </header>
@@ -54,7 +86,7 @@
                 
                 <div class="container hero-content">
                     <div class="badge fade-up">
-                        <span class="badge-dot"></span>
+                        <span class="badge-m">M</span>
                         INNOVATION IN EVERY PIXEL
                     </div>
                     
@@ -110,44 +142,28 @@
                 </div>
             </section>
 
-            <!-- Services Section -->
-            <section id="services" class="services section">
+            <!-- Bottom Section Animation (Replaces Services) -->
+            <section id="services" class="services-animated">
+                <div class="services-pin-wrapper">
+                    <canvas id="services-canvas"></canvas>
+                </div>
+            </section>
+
+            <!-- Trusted Text Block -->
+            <section id="trusted" class="trusted-section">
                 <div class="container">
-                    <div class="section-header">
-                        <h2 class="section-title fade-up">Our Expertise</h2>
-                        <p class="section-subtitle fade-up">We provide wide range of services to help your business grow.</p>
-                    </div>
-                    
-                    <div class="services-list">
-                        <div class="service-item fade-up">
-                            <div class="service-info">
-                                <span class="service-num">01</span>
-                                <h3 class="service-name">UI/UX Designing</h3>
-                            </div>
-                            <div class="service-arrow"><i data-lucide="arrow-right"></i></div>
-                        </div>
-                        <div class="service-item fade-up">
-                            <div class="service-info">
-                                <span class="service-num">02</span>
-                                <h3 class="service-name">Web Development</h3>
-                            </div>
-                            <div class="service-arrow"><i data-lucide="arrow-right"></i></div>
-                        </div>
-                        <div class="service-item fade-up">
-                            <div class="service-info">
-                                <span class="service-num">03</span>
-                                <h3 class="service-name">Branding</h3>
-                            </div>
-                            <div class="service-arrow"><i data-lucide="arrow-right"></i></div>
-                        </div>
-                        <div class="service-item fade-up">
-                            <div class="service-info">
-                                <span class="service-num">04</span>
-                                <h3 class="service-name">Digital Marketing</h3>
-                            </div>
-                            <div class="service-arrow"><i data-lucide="arrow-right"></i></div>
-                        </div>
-                    </div>
+                    <h4 class="trusted-subtitle">TRUSTED BY 100+ COMPANIES WORLDWIDE:</h4>
+                    <h2 class="trusted-title">
+                        Manzio Creative Studio is Kerala’s premier digital innovation agency delivering world-class IT, UI/UX, web development, and digital marketing solutions.
+                    </h2>
+                </div>
+            </section>
+
+
+            <!-- Final Section Animation (lastsection) -->
+            <section id="last-animated" class="last-animated">
+                <div class="last-pin-wrapper">
+                    <canvas id="last-canvas"></canvas>
                 </div>
             </section>
 
